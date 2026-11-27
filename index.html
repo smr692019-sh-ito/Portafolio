@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santiago Marín · Portafolio</title>
+<meta name="description" content="Portafolio profesional de Santiago Marín.">
+<meta property="og:title" content="Santiago Marín · Portafolio">
+<meta property="og:description" content="Perfil profesional, proyectos y contacto de Santiago Marín.">
+<meta name="theme-color" content="#07070d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   PLANTILLA: Aurora
+   Fondo oscuro con auroras de color en movimiento y paneles de vidrio. Moderno y llamativo, con texto siempre legible sobre paneles.
+   Para cambiar colores o fuentes, edita solo las variables de :root.
+   ========================================================= */
+:root{--bg:#07070d;--panel:rgba(18,18,30,.74);--borde:rgba(255,255,255,.09);--texto:#eceaf6;--gris:#a09cb8;--c1:#7c3aed;--c2:#06b6d4;--c3:#ec4899;--acento:#a78bfa;--h:"Outfit",system-ui,sans-serif;--f:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+html{overflow-x:clip}
+body{overflow-x:clip;background:var(--bg);color:var(--texto);font-family:var(--f);font-size:16px;line-height:1.6}
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.sky i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.42;mix-blend-mode:screen}
+.sky i:nth-child(1){background:var(--c1);top:-25vmax;left:-15vmax;animation:a1 22s ease-in-out infinite alternate}
+.sky i:nth-child(2){background:var(--c2);top:10vmax;right:-25vmax;animation:a2 26s ease-in-out infinite alternate}
+.sky i:nth-child(3){background:var(--c3);bottom:-30vmax;left:20vmax;opacity:.28;animation:a3 30s ease-in-out infinite alternate}
+.sky::after{content:"";position:absolute;inset:0;background:radial-gradient(transparent 0,rgba(7,7,13,.6) 70%);}
+@keyframes a1{to{transform:translate(18vmax,12vmax) scale(1.15)}}@keyframes a2{to{transform:translate(-20vmax,8vmax) scale(.9)}}@keyframes a3{to{transform:translate(-10vmax,-14vmax) scale(1.2)}}
+.glass{background:var(--panel);border:1px solid var(--borde);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-radius:24px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header.top{position:sticky;top:14px;z-index:20;margin-top:14px;display:flex;justify-content:space-between;align-items:center;padding:10px 12px 10px 20px;border-radius:99px}
+header.top b{font-family:var(--h);font-weight:600}
+header.top nav{display:flex;gap:4px}
+header.top nav a{text-decoration:none;color:var(--gris);font-size:14px;padding:8px 14px;border-radius:99px;transition:background .25s,color .25s}
+header.top nav a:hover{background:rgba(255,255,255,.08);color:var(--texto)}
+.hero{padding:clamp(70px,11vw,150px) 0 50px;text-align:center}
+.chip{display:inline-flex;gap:8px;align-items:center;font-size:13px;padding:7px 14px;border-radius:99px}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:#34d399;box-shadow:0 0 12px #34d399}
+h1{font-family:var(--h);font-weight:600;font-size:clamp(54px,9vw,132px);line-height:.95;letter-spacing:-.045em;margin:22px 0 14px;background:linear-gradient(100deg,#fff 20%,#c4b5fd 45%,#67e8f9 65%,#f9a8d4 85%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%}
+.js h1 .ch{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(8px)}
+.js.ready h1 .ch{opacity:1;transform:none;filter:none;transition:opacity .6s,transform .8s cubic-bezier(.16,1,.3,1),filter .6s;transition-delay:calc(var(--i) * 28ms)}
+.role{font-family:var(--h);font-size:20px;color:var(--gris)}
+.tit{max-width:720px;margin:22px auto 0;padding:20px 24px;font-size:18px;text-align:left}
+.tit b{color:#c4b5fd;font-weight:500}
+.hero-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px auto 0}
+.hero-links a{font-family:var(--h);font-weight:500;text-decoration:none;padding:11px 18px;border-radius:99px;border:1px solid var(--borde);background:rgba(255,255,255,.07);color:var(--texto);transition:background .25s,transform .25s}
+.hero-links a:first-child{background:linear-gradient(100deg,var(--c1),var(--c2));border:0}
+.hero-links a:hover{background:rgba(255,255,255,.16);transform:translateY(-2px)}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:880px;margin:24px auto 0}
+.figs div{padding:20px;text-align:left}
+.figs strong{display:block;font-family:var(--h);font-weight:600;font-size:clamp(36px,4vw,52px);line-height:1;background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.figs p{font-size:14px;color:var(--gris);margin-top:8px}
+section{padding:80px 0 10px;scroll-margin-top:90px}
+.sh{text-align:center;margin-bottom:34px}
+.sh small{font-family:var(--h);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acento)}
+.sh h2{font-family:var(--h);font-weight:600;font-size:clamp(36px,4.6vw,62px);letter-spacing:-.035em;line-height:1.02;margin-top:8px}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.sk{padding:26px;position:relative;scroll-margin-top:100px;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.sk::before{content:"";position:absolute;inset:-1px;border-radius:25px;padding:1px;background:linear-gradient(135deg,var(--c1),var(--c2),var(--c3));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s}
+.sk:hover,.sk:target{transform:translateY(-4px)}.sk:hover::before,.sk:target::before{opacity:1}
+.sk .n{font-family:var(--h);font-weight:600;font-size:14px;background:linear-gradient(90deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sk h3{font-family:var(--h);font-weight:600;font-size:26px;letter-spacing:-.02em;margin:4px 0 10px}
+.sk .tp{font-size:12px;color:var(--gris);border:1px solid var(--borde);border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:4px}
+.sk .pr{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--borde);font-size:15px}
+.sk .pr b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--acento)}
+.sk .pr a{color:#67e8f9;text-decoration:none;white-space:nowrap}
+.sk .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sk .tools span{font-size:13px;color:var(--gris);background:rgba(255,255,255,.05);border-radius:99px;padding:3px 10px}
+.carousel{position:relative}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:min(86%,440px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 20px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.pc{scroll-snap-align:start;padding:26px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:100px}
+.pc .n{font-size:13px;color:var(--gris)}
+.pc h3{font-family:var(--h);font-weight:600;font-size:26px;line-height:1.1;letter-spacing:-.02em}
+.pc .res strong{display:block;font-family:var(--h);font-weight:600;font-size:58px;line-height:1;background:linear-gradient(90deg,#f9a8d4,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pc .res span{color:var(--gris);font-size:14px}
+.pc p{font-size:15px}.pc p b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--acento)}
+.pc .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.pc .tg a{font-size:13px;text-decoration:none;border:1px solid var(--borde);border-radius:99px;padding:3px 10px;color:var(--texto)}
+.pc .tg a:hover{border-color:var(--acento)}
+.ctrl{display:flex;justify-content:center;gap:10px}
+.ctrl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--borde);background:var(--panel);color:var(--texto);font-size:18px;transition:background .2s}
+.ctrl button:hover{background:rgba(255,255,255,.12)}
+.tl{padding:10px 26px}
+.tl .it{display:grid;grid-template-columns:160px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--borde)}
+.tl .it:last-child{border:0}
+.tl .w{font-family:var(--h);color:var(--acento)}
+.tl h3{font-family:var(--h);font-weight:500;font-size:20px}
+.tl p{color:var(--gris);font-size:15px}
+.contact{margin:80px 0 30px;padding:clamp(30px,6vw,70px);text-align:center}
+.contact h2{font-family:var(--h);font-weight:600;font-size:clamp(44px,7vw,96px);letter-spacing:-.045em;line-height:1;background:linear-gradient(100deg,#fff,#c4b5fd 50%,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.contact p{color:var(--gris);margin-top:12px}
+.contact .l{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.contact a,.contact button{text-decoration:none;font-family:var(--h);font-weight:500;padding:12px 20px;border-radius:99px;border:1px solid var(--borde);background:rgba(255,255,255,.06);color:var(--texto);transition:background .25s;overflow-wrap:anywhere}
+.contact a:first-child{background:linear-gradient(100deg,var(--c1),var(--c2));border:0}
+.contact a:hover,.contact button:hover{background:rgba(255,255,255,.14)}
+footer{text-align:center;color:var(--gris);font-size:13px;padding:10px 0 40px}
+@media (max-width:860px){
+  header.top nav{display:none}
+  .skills{grid-template-columns:minmax(0,1fr)}
+  .figs{grid-template-columns:1fr}
+  .tl .it{grid-template-columns:1fr;gap:2px}
+}
+/* ---------- base común ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Movimiento: visible por defecto; el estado oculto solo aplica si cargó el JS */
+.js .rv{opacity:0;transform:translateY(16px)}
+.js .rv.in{opacity:1;transform:none;transition:opacity .7s ease,transform .8s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<!-- =========================================================
+     TUS DATOS: edita solo el objeto PERFIL (en el script de abajo).
+     Todas las plantillas usan el mismo PERFIL: puedes cambiar de estilo sin reescribir nada.
+     ========================================================= -->
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="wrap">
+  <header class="top glass"><b id="nm"></b><nav><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a><a href="https://drive.google.com/file/d/1f6N3jjuY_MM5duRhpdUuZHlIxxEYJqIJ/view?usp=sharing" target="_blank" rel="noopener">Abrir CV ↗</a></nav></header>
+  <section class="hero" style="padding-top:clamp(70px,11vw,150px)">
+    <span class="chip glass rv" id="estado"></span>
+    <h1 id="nombre"></h1>
+    <p class="role rv" style="--d:.3s" id="rol"></p>
+    <p class="tit glass rv" style="--d:.4s" id="titular"></p>
+    <div class="hero-links rv" style="--d:.5s"><a href="https://drive.google.com/file/d/1f6N3jjuY_MM5duRhpdUuZHlIxxEYJqIJ/view?usp=sharing" target="_blank" rel="noopener">Abrir hoja de vida ↗</a><a href="https://github.com/smr692019-sh-ito" target="_blank" rel="noopener">Ver GitHub ↗</a></div>
+    <div class="figs" id="cifras"></div>
+  </section>
+  <section id="habilidades" hidden><div class="sh rv"><small>Habilidades</small><h2>Lo que sé hacer</h2></div><div class="skills" id="hab"></div></section>
+  <section id="proyectos"><div class="sh rv"><small>Proyectos</small><h2>Lo que estoy construyendo</h2></div><div class="carousel rv"><div class="track" id="proy"></div><div class="ctrl"><button type="button" id="prev" aria-label="Anterior">←</button><button type="button" id="next" aria-label="Siguiente">→</button></div></div></section>
+  <section id="trayectoria" hidden><div class="sh rv"><small>Trayectoria</small></div><div class="tl glass rv" id="tray"></div></section>
+  <section class="contact glass rv" id="contacto"><h2>Hablemos</h2><p id="lema"></p><div class="l" id="lnk"></div></section>
+  <footer id="pie"></footer>
+</div>
+<noscript><p style="padding:20px;text-align:center">Activa JavaScript para ver el portafolio completo.</p></noscript>
+<script>
+/* =========================================================
+   PERFIL · TODO lo que se muestra sale de aquí
+   ========================================================= */
+const PERFIL = {
+  nombre: ["Santiago", "Marín"],
+  iniciales: "SM",
+  usuario: "smr692019-sh-ito",
+  rol: "Portafolio profesional",
+  ciudad: "",
+  estado: "Bienvenido a mi portafolio",
+  titular: "Este espacio reúne mi <b>experiencia, habilidades y proyectos</b>. Estoy organizando aquí la información de mi hoja de vida.",
+  cifras: [],
+  habilidades: [],
+  proyectos: [
+    { id: "github", titulo: "Explora mis proyectos en GitHub", enlace: "https://github.com/smr692019-sh-ito",
+      problema: "", accion: "Visita mi perfil para ver mis repositorios y proyectos publicados.",
+      resultado: { cifra: "GitHub", texto: "Repositorios y proyectos" },
+      habilidades: [] }
+  ],
+  trayectoria: [],
+  lema: { texto: "Conectemos y conversemos sobre mi perfil profesional.", firma: "Contacto" },
+  contacto: {
+    correo: "smr692019@gmail.com",
+    linkedin: "https://www.linkedin.com/in/satiago-marin-5473053b5",
+    github: "https://github.com/smr692019-sh-ito",
+    cv: "https://drive.google.com/file/d/1f6N3jjuY_MM5duRhpdUuZHlIxxEYJqIJ/view?usp=sharing"
+  }
+};
+
+/* =========================================================
+   Utilidades comunes · no necesitas tocar nada de aquí hacia abajo
+   ========================================================= */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const P = PERFIL, NOMBRE = P.nombre.join(" ");
+const PROY = Object.fromEntries(P.proyectos.map((p, i) => [p.id, { ...p, n: i + 1 }]));
+const HAB = Object.fromEntries(P.habilidades.map((h, i) => [h.id, { ...h, n: i + 1 }]));
+const nn = n => String(n).padStart(2, "0");
+const slug = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const pruebas = h => h.proyectos.filter(id => PROY[id]);
+const habsDe = p => p.habilidades.filter(id => HAB[id]);
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cifraHTML = c => `<span data-v="${c.valor}" data-p="${esc(c.prefijo)}" data-s="${esc(c.sufijo)}">${esc(c.prefijo)}${c.valor}${esc(c.sufijo)}</span>`;
+document.title = `${NOMBRE} · ${P.rol}`;
+
+function countUp(el) {
+  if (REDUCE || el.dataset.done) return; el.dataset.done = 1;
+  const v = +el.dataset.v, p = el.dataset.p, s = el.dataset.s, t0 = performance.now(), d = 1300;
+  const step = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 4); el.textContent = p + Math.round(v * e) + s; if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+function reveal(sel = ".rv") {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add("in"); io.unobserve(e.target);
+    e.target.querySelectorAll("[data-v]").forEach(countUp);
+    if (e.target.matches("[data-v]")) countUp(e.target);
+  }), { rootMargin: "0px 0px -7% 0px", threshold: .06 });
+  $$(sel).forEach(el => io.observe(el));
+}
+/* Empieza cuando las fuentes están listas (máx. 1,1 s): así la tipografía no "salta" */
+function onReady(fn) {
+  Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), new Promise(r => setTimeout(r, 1100))])
+    .then(() => requestAnimationFrame(() => { document.documentElement.classList.add("ready"); fn && fn(); }));
+}
+function enlacesContacto() {
+  const c = P.contacto;
+  return [
+    { k: "correo", t: c.correo, href: `mailto:${c.correo}` },
+    c.linkedin && { k: "linkedin", t: "LinkedIn", href: c.linkedin },
+    c.github && { k: "github", t: "GitHub", href: c.github },
+    c.cv && { k: "cv", t: "Abrir hoja de vida (PDF)", href: c.cv }
+  ].filter(Boolean);
+}
+function botonCopiar(el, etiqueta = "Copiar correo", ok = "¡Copiado!") {
+  if (!el) return; el.textContent = etiqueta;
+  el.addEventListener("click", () => navigator.clipboard?.writeText(P.contacto.correo).then(() => { el.textContent = ok; setTimeout(() => el.textContent = etiqueta, 1800); }));
+}
+
+/* =========================================================
+   Renderizado de esta plantilla
+   ========================================================= */
+$("#nm").textContent = NOMBRE; $("#estado").textContent = P.estado;
+let k = 0; const split = s => [...s].map(c => c === " " ? " " : `<span class="ch" style="--i:${k++}">${esc(c)}</span>`).join("");
+$("#nombre").setAttribute("aria-label", NOMBRE);
+$("#nombre").innerHTML = `<span aria-hidden="true">${split(P.nombre[0])}<br>${split(P.nombre[1])}</span>`;
+$("#rol").textContent = P.ciudad ? `${P.rol} · ${P.ciudad}` : P.rol; $("#titular").innerHTML = P.titular;
+$("#cifras").innerHTML = P.cifras.map((c, i) => `<div class="glass rv" style="--d:${.45 + i * .08}s"><strong>${cifraHTML(c)}</strong><p>${esc(c.texto)}</p></div>`).join("");
+$("#hab").innerHTML = P.habilidades.map((h, i) => `<article class="sk glass rv" style="--d:${(i % 2) * .08}s" id="h-${h.id}">
+  <span class="n">${nn(i + 1)}</span><h3>${esc(h.nombre)}<span class="tp">${esc(h.tipo)}</span></h3><p>${esc(h.que)}</p>
+  <div class="pr"><b>Prueba</b>${esc(h.prueba)} ${pruebas(h).map(id => `<a href="#p-${id}">→ ${esc(PROY[id].titulo)}</a>`).join(" ")}</div>
+  <div class="tools">${h.herramientas.map(t => `<span>${esc(t)}</span>`).join("")}</div></article>`).join("");
+$("#habilidades").hidden = P.habilidades.length === 0;
+$("#proy").innerHTML = P.proyectos.map((p, i) => `<article class="pc glass" id="p-${p.id}">
+  <span class="n">${nn(i + 1)} / ${nn(P.proyectos.length)}</span><h3>${p.enlace ? `<a href="${esc(p.enlace)}" target="_blank" rel="noopener">${esc(p.titulo)} ↗</a>` : esc(p.titulo)}</h3>
+  ${p.resultado.cifra ? `<div class="res"><strong>${esc(p.resultado.cifra)}</strong><span>${esc(p.resultado.texto)}</span></div>` : ""}
+  ${p.problema ? `<p><b>Problema</b>${esc(p.problema)}</p>` : ""}<p><b>Lo que hice</b>${esc(p.accion)}</p>
+  <div class="tg">${habsDe(p).map(id => `<a href="#h-${id}">${esc(HAB[id].nombre)}</a>`).join("")}</div></article>`).join("");
+const tr = $("#proy"), stepW = () => (tr.firstElementChild?.offsetWidth || 400) + 18;
+$("#prev").onclick = () => tr.scrollBy({ left: -stepW(), behavior: REDUCE ? "auto" : "smooth" });
+$("#next").onclick = () => tr.scrollBy({ left: stepW(), behavior: REDUCE ? "auto" : "smooth" });
+$("#tray").innerHTML = P.trayectoria.map(t => `<div class="it"><span class="w">${esc(t.cuando)}</span><div><h3>${esc(t.rol)}</h3><p>${esc(t.lugar)} · ${esc(t.detalle)}</p></div></div>`).join("");
+$("#trayectoria").hidden = P.trayectoria.length === 0;
+$("#lema").innerHTML = P.lema.texto.replace(/<\/?em>/g, "");
+$("#lnk").innerHTML = enlacesContacto().map(l => `<a href="${esc(l.href)}"${l.k !== "correo" ? ' target="_blank" rel="noopener"' : ""}>${esc(l.t)} ↗</a>`).join("") + `<button type="button" id="copy"></button>`;
+botonCopiar($("#copy"));
+$("#pie").textContent = `© ${new Date().getFullYear()} ${NOMBRE} · Hecho con apoyo de IA`;
+onReady(() => reveal());
+</script>
+</body>
+</html>
